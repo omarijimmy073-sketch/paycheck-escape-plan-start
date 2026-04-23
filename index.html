@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Here | Paycheck-to-Paycheck Escape Plan</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #f9fafb;
+      --card:        #ffffff;
+      --accent:      #1a6b45;
+      --accent-lt:   #e6f4ed;
+      --accent2:     #e8a020;
+      --accent2-lt:  #fef6e4;
+      --text:        #1a1f2e;
+      --muted:       #64748b;
+      --border:      #e2e8f0;
+      --radius:      16px;
+      --shadow:      0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+      --font:        'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      padding: 32px 16px 64px;
+    }
+
+    /* ── Card Shell ── */
+    .card {
+      background: var(--card);
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* ── Hero Header ── */
+    .hero {
+      background: linear-gradient(135deg, #0f3d24 0%, #1a6b45 55%, #2d9e69 100%);
+      padding: 48px 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero h1 span { color: #7ce9b0; }
+    .hero p {
+      color: rgba(255,255,255,0.85);
+      font-size: 15.5px;
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    /* ── Body Content ── */
+    .body { padding: 36px 40px 44px; }
+
+    @media (max-width: 520px) {
+      .hero { padding: 36px 24px 32px; }
+      .body { padding: 28px 20px 36px; }
+    }
+
+    /* ── Quick Win Banner ── */
+    .quickwin {
+      background: var(--accent2-lt);
+      border: 1.5px solid #f0c060;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .quickwin-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent2);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .quickwin h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #7a4f00;
+      margin-bottom: 8px;
+    }
+    .quickwin p { font-size: 14.5px; color: #6b4200; line-height: 1.65; }
+    .quickwin ol {
+      margin: 12px 0 0 18px;
+      font-size: 14.5px;
+      color: #6b4200;
+    }
+    .quickwin ol li { margin-bottom: 5px; }
+    .quickwin ol li strong { color: #5a3600; }
+    .quickwin-why {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.65);
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #7a4f00;
+      font-style: italic;
+    }
+
+    /* ── Section Blocks ── */
+    .section-block {
+      margin-bottom: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-block:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .purpose-tag {
+      display: inline-block;
+      background: var(--accent-lt);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    /* ── Step Lists ── */
+    .steps-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .steps li {
+      display: flex;
+      gap: 12px;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .step-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-lt);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Insight Box ── */
+    .insight {
+      background: var(--accent-lt);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #155233;
+      line-height: 1.65;
+    }
+    .insight strong { font-weight: 700; }
+
+    /* ── Result States Grid ── */
+    .result-states {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    @media (max-width: 460px) { .result-states { grid-template-columns: 1fr; } }
+
+    .result-state {
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .result-state .rs-label {
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .rs-deficit   { background: #fef2f2; border: 1.5px solid #fca5a5; }
+    .rs-deficit .rs-label { color: #b91c1c; }
+    .rs-tight     { background: #fff7ed; border: 1.5px solid #fdba74; }
+    .rs-tight .rs-label { color: #c2410c; }
+    .rs-ok        { background: #f0fdf4; border: 1.5px solid #86efac; }
+    .rs-ok .rs-label { color: #15803d; }
+    .rs-strong    { background: #eff6ff; border: 1.5px solid #93c5fd; }
+    .rs-strong .rs-label { color: #1d4ed8; }
+
+    /* ── Tips Section ── */
+    .tips-block {
+      background: #f8faff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+    }
+    .tips-block h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .tips-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .tips-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .tip-icon {
+      font-size: 17px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Support Section ── */
+    .support-block {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fde68a;
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+    .support-block .support-icon {
+      font-size: 32px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .support-block h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #78350f;
+      margin-bottom: 8px;
+    }
+    .support-block p {
+      font-size: 14.5px;
+      color: #92400e;
+      line-height: 1.65;
+      max-width: 480px;
+      margin: 0 auto 18px;
+    }
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent2);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .support-btn:hover { background: #c87d10; transform: translateY(-1px); }
+
+    /* ── Closing ── */
+    .closing {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+    .closing p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 520px;
+      margin: 0 auto 12px;
+    }
+    .closing .sign-off {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── Utility ── */
+    strong { font-weight: 700; }
+    em     { font-style: italic; }
+    .mt8   { margin-top: 8px; }
+    .mt14  { margin-top: 14px; }
+
+    /* ── TOC Nav ── */
+    .toc {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 36px;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .toc-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-links a {
+      font-size: 13.5px;
+      color: var(--accent);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .toc-links a:hover { text-decoration: underline; }
+    .toc-links a::before {
+      content: '→';
+      font-size: 11px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-badge">📘 Start Here — User Guide</div>
+    <h1>Paycheck-to-Paycheck<br><span>Escape Plan</span></h1>
+    <p>Welcome! This guide walks you through every section of your workbook so you can use it with confidence, take action fast, and finally build the financial breathing room you deserve.</p>
+  </div>
+
+  <!-- ── BODY ── -->
+  <div class="body">
+
+    <!-- Table of Contents -->
+    <nav class="toc" aria-label="Quick navigation">
+      <div class="toc-title">Quick Navigation</div>
+      <div class="toc-links">
+        <a href="#quickwin">90-Second Quick Win</a>
+        <a href="#intro">Section 1 — Introduction</a>
+        <a href="#leakdetector">Section 2 — Financial Leak Detector</a>
+        <a href="#expenseaudit">Section 3 — Expense Audit</a>
+        <a href="#breathingroom">Section 4 — Breathing Room Calculator</a>
+        <a href="#bufferbuilder">Section 5 — Buffer Builder</a>
+        <a href="#escaperoadmap">Section 6 — Escape Roadmap</a>
+        <a href="#tips">Tips for Staying Consistent</a>
+        <a href="#support">Support &amp; Closing</a>
+      </div>
+    </nav>
+
+    <!-- ── 90-SECOND QUICK WIN ── -->
+    <div class="quickwin" id="quickwin">
+      <div class="quickwin-tag">⚡ Do this first</div>
+      <h2>Your 90-Second Quick Win</h2>
+      <p>Before reading anything else, take 90 seconds to build <strong>immediate momentum</strong>. Here's exactly what to do:</p>
+      <ol>
+        <li><strong>Open your workbook file</strong> right now — don't wait until "later."</li>
+        <li><strong>Navigate to the "Financial Leak Detector" tab</strong> (Section 2 in the workbook).</li>
+        <li><strong>Check any three items</strong> on the checklist that apply to your spending habits.</li>
+        <li><strong>Look at the estimated monthly cost</strong> next to each item you checked.</li>
+      </ol>
+      <div class="quickwin-why">
+        💡 <strong>Why this matters:</strong> Most people live paycheck to paycheck not because they earn too little — but because small, invisible leaks quietly drain hundreds of dollars every month. In just 90 seconds, you'll have tangible evidence of where your money is quietly disappearing. That awareness is the first crack in the paycheck trap.
+      </div>
+    </div>
+
+    <!-- ── SECTION 1: INTRODUCTION ── -->
+    <div class="section-block" id="intro">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Introduction</h2>
+      </div>
+      <div class="purpose-tag">Purpose</div>
+      <p class="section-desc">This opening section lays the groundwork for your entire escape journey. It explains <em>why</em> you feel stuck in the paycheck cycle and <em>why</em> conventional budgeting advice so often falls flat.</p>
+
+      <div class="steps-label">How to use this section</div>
+      <ul class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div><strong>Read it carefully and completely.</strong> Resist the urge to skip ahead. The concepts here form the mental foundation for everything else in the workbook.</div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div><strong>Notice which parts resonate with you</strong> — if a sentence describes your experience, highlight it or write a note. Awareness creates change.</div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div><strong>Understand the "three core principles" of the escape plan</strong> before moving on. These principles are the lens through which the rest of the workbook operates.</div>
+        </li>
+      </ul>
+
+      <div class="insight">
+        <strong>What you'll gain:</strong> A clear understanding of why you're in the cycle (hint: it's not your willpower), and a shift in mindset from "I need to cut everything" to "I need to find and plug my leaks strategically."
+      </div>
+    </div>
+
+    <!-- ── SECTION 2: FINANCIAL LEAK DETECTOR ── -->
+    <div class="section-block" id="leakdetector">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Financial Leak Detector</h2>
+      </div>
+      <div class="purpose-tag">Purpose</div>
+      <p class="section-desc">This is your <strong>diagnostic tool</strong>. It surfaces the sneaky, habitual spending patterns that quietly bleed your paycheck dry — impulse purchases, forgotten subscriptions, lifestyle inflation, and minimum-payment debt traps.</p>
+
+      <div class="steps-label">Step-by-step instructions</div>
+      <ul class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div><strong>Go through every item on the checklist</strong> — don't rush. For each one, ask yourself honestly: "Does this apply to me, even occasionally?"</div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div><strong>Check the box</strong> for any item that represents a real pattern in your financial behavior, not just a one-time mistake.</div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div><strong>Review the estimated monthly cost</strong> beside each checked item. These figures are realistic averages — they are not meant to shame you, but to inform you.</div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div><strong>Note your total estimated leakage</strong> at the bottom. This is the money you could reclaim each month by addressing just a few of these areas.</div>
+        </li>
+        <li>
+          <div class="step-dot">5</div>
+          <div><strong>Circle your top two or three leaks</strong> — the ones with the highest cost or the ones you feel most ready to tackle. These become your first action targets.</div>
+        </li>
+      </ul>
+
+      <div class="insight">
+        <strong>What you'll gain:</strong> A concrete, personalized snapshot of where your money is leaking. Even identifying <em>one</em> major leak — say, a $80/month forgotten streaming bundle or $200/month impulse spending — puts you on the path to building real breathing room.
+      </div>
+    </div>
+
+    <!-- ── SECTION 3: EXPENSE AUDIT ── -->
+    <div class="section-block" id="expenseaudit">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Expense Audit</h2>
+      </div>
+      <div class="purpose-tag">Purpose</div>
+      <p class="section-desc">Where the Leak Detector gives you a quick diagnostic, the Expense Audit goes <strong>deeper</strong>. This section helps you map every dollar you spend in a month — so you can see the full picture and make smarter decisions.</p>
+
+      <div class="steps-label">Step-by-step instructions</div>
+      <ul class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div><strong>Gather your data first.</strong> Before filling anything in, collect your last 30 days of bank statements, credit card statements, or transaction history. Accuracy matters more than speed here.</div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div><strong>Enter each expense into the appropriate category</strong> — Housing, Food, Transport, Subscriptions, Personal, Debt, Savings, Other. If an expense doesn't clearly fit, use "Other" and add a note.</div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div><strong>Be honest about irregular expenses.</strong> Annual fees, seasonal spending, and quarterly bills should be divided by 12 and included as a monthly estimate — these are real costs even when you don't pay them every month.</div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div><strong>Review the category totals.</strong> Look for any category that surprises you — either because it's higher than expected or because you had no idea how much you were spending there.</div>
+        </li>
+        <li>
+          <div class="step-dot">5</div>
+          <div><strong>Identify your biggest and most flexible categories.</strong> Fixed costs (rent, insurance) can't change easily — but variable costs (dining, shopping, entertainment) are where your leverage lives.</div>
+        </li>
+      </ul>
+
+      <div class="insight">
+        <strong>What you'll gain:</strong> A complete, honest monthly spending map. This is not about judgment — it's about <em>knowledge</em>. You cannot optimize what you cannot see, and this audit makes your financial life visible for the first time.
+      </div>
+    </div>
+
+    <!-- ── SECTION 4: BREATHING ROOM CALCULATOR ── -->
+    <div class="section-block" id="breathingroom">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Breathing Room Calculator</h2>
+      </div>
+      <div class="purpose-tag">Purpose</div>
+      <p class="section-desc">This interactive tool answers the single most important question in your financial life right now: <strong>"How much room do I actually have each month?"</strong> It calculates your net monthly position so you know exactly where you stand.</p>
+
+      <div class="steps-label">Step-by-step instructions</div>
+      <ul class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div><strong>Enter your total monthly take-home income</strong> — this is the amount that lands in your bank account after taxes and deductions. Include all reliable income sources.</div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div><strong>Pull your totals from the Expense Audit</strong> (Section 3) and enter them into the corresponding fields. Using real numbers here is critical — estimates that are too low will give you a false sense of security.</div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div><strong>Include your current savings contributions</strong> (even if they're $0 right now — that's important data too).</div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div><strong>Hit calculate</strong> and read your result. The calculator will display your monthly breathing room — the amount remaining after all outflows.</div>
+        </li>
+        <li>
+          <div class="step-dot">5</div>
+          <div><strong>Interpret your result</strong> using the guide below.</div>
+        </li>
+      </ul>
+
+      <p class="steps-label mt14">Understanding your result</p>
+      <div class="result-states">
+        <div class="result-state rs-deficit">
+          <div class="rs-label">🔴 Deficit</div>
+          Spending exceeds income. Immediate action needed — prioritize plugging your top leaks from Section 2.
+        </div>
+        <div class="result-state rs-tight">
+          <div class="rs-label">🟠 Tight</div>
+          Very little room left over. You're at risk. Focus on reducing variable expenses and eliminating one key leak.
+        </div>
+        <div class="result-state rs-ok">
+          <div class="rs-label">🟢 Breathing Room</div>
+          You have some margin — great start. Direct this surplus toward your buffer (Section 5) every single month.
+        </div>
+        <div class="result-state rs-strong">
+          <div class="rs-label">💙 Strong Margin</div>
+          Excellent position. Accelerate your buffer goal and begin planning for next-level financial milestones.
+        </div>
+      </div>
+
+      <div class="insight">
+        <strong>What you'll gain:</strong> A clear, honest number that replaces anxiety with clarity. Knowing your actual position — even if it's uncomfortable — is the only way to build a plan that works in real life.
+      </div>
+    </div>
+
+    <!-- ── SECTION 5: BUFFER BUILDER ── -->
+    <div class="section-block" id="bufferbuilder">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>Buffer Builder</h2>
+      </div>
+      <div class="purpose-tag">Purpose</div>
+      <p class="section-desc">A financial buffer is the <strong>single most powerful tool</strong> for breaking the paycheck-to-paycheck cycle. This section helps you set a realistic buffer target, track your progress, and see exactly how long it will take you to get there.</p>
+
+      <div class="steps-label">Step-by-step instructions</div>
+      <ul class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div><strong>Set your buffer target.</strong> A solid starting goal is <em>one full month of essential expenses</em> (use your Expense Audit total as a reference). You can always expand this goal later — but start achievable.</div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div><strong>Enter your current savings balance</strong> — even if it's $0 or a very small amount. This is your starting point, not a judgment of your past.</div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div><strong>Enter your monthly contribution</strong> — the amount you can realistically set aside each month based on your Breathing Room Calculator result. If your breathing room is tight, even $25–$50/month is a legitimate starting contribution.</div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div><strong>Review the estimated time to reach your goal.</strong> The calculator will show you a realistic timeline. Don't be discouraged if it's longer than expected — <em>a slow timeline is infinitely better than no timeline.</em></div>
+        </li>
+        <li>
+          <div class="step-dot">5</div>
+          <div><strong>Update this section monthly</strong> as your savings grow. Watching that progress bar move is genuinely motivating — don't skip the update.</div>
+        </li>
+      </ul>
+
+      <div class="insight">
+        <strong>What you'll gain:</strong> A concrete savings goal with a real deadline. Having a buffer transforms financial emergencies from disasters into manageable bumps — and it permanently loosens the grip of the paycheck-to-paycheck cycle. <em>This section is where the escape becomes real.</em>
+      </div>
+    </div>
+
+    <!-- ── SECTION 6: ESCAPE ROADMAP ── -->
+    <div class="section-block" id="escaperoadmap">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Escape Roadmap</h2>
+      </div>
+      <div class="purpose-tag">Purpose</div>
+      <p class="section-desc">This is your <strong>master action plan</strong> — a series of progressive milestones that takes you from financial stress to financial freedom, one achievable step at a time.</p>
+
+      <div class="steps-label">Step-by-step instructions</div>
+      <ul class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div><strong>Read through every milestone on the roadmap</strong> before doing anything else. Understanding the full path helps you see light at the end of the tunnel — and prevents discouragement when you're in the middle of it.</div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div><strong>Identify where you currently are</strong> on the roadmap. Don't start at step one if you've already made progress — give yourself credit and start from your honest current position.</div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div><strong>Focus only on the next step ahead.</strong> It's easy to feel overwhelmed looking at the whole roadmap — so lock in on just the next milestone and work toward that single goal.</div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div><strong>Mark off completed milestones</strong> as you achieve them. This physical act of checking something off is more psychologically powerful than it sounds — it builds momentum and confidence.</div>
+        </li>
+        <li>
+          <div class="step-dot">5</div>
+          <div><strong>Return to this roadmap monthly</strong> alongside your Buffer Builder update. Let your growing progress remind you that the escape plan is working — even on the hard months.</div>
+        </li>
+      </ul>
+
+      <div class="insight">
+        <strong>What you'll gain:</strong> Structure, direction, and hope. The Escape Roadmap turns a vague goal ("I want to be better with money") into a <em>concrete, sequential plan</em> with visible milestones. Every time you check off a step, you're proving to yourself that the cycle can be broken — because you're breaking it.
+      </div>
+    </div>
+
+    <!-- ── TIPS FOR STAYING CONSISTENT ── -->
+    <div class="tips-block" id="tips">
+      <h2>🗓️ Tips for Staying Consistent</h2>
+      <ul class="tips-list">
+        <li>
+          <div class="tip-icon">📅</div>
+          <div><strong>Schedule a monthly "Money Date."</strong> Block 30 minutes on the first day of each month to update your Expense Audit, recalculate your Breathing Room, and log your Buffer progress. Treat it like a non-negotiable appointment with your future self.</div>
+        </li>
+        <li>
+          <div class="tip-icon">🎯</div>
+          <div><strong>Focus on one leak at a time.</strong> Trying to fix everything at once leads to burnout. Pick your biggest or easiest leak from Section 2 each month and address just that — small wins compound quickly.</div>
+        </li>
+        <li>
+          <div class="tip-icon">📲</div>
+          <div><strong>Keep the workbook visible.</strong> Save it somewhere you open regularly — your desktop, phone, a bookmarked browser tab. Out of sight really does mean out of mind when it comes to financial habits.</div>
+        </li>
+        <li>
+          <div class="tip-icon">🤝</div>
+          <div><strong>Find an accountability partner.</strong> Share your buffer goal (not necessarily the numbers) with a trusted friend or partner. Simply telling someone your goal dramatically increases the likelihood you'll follow through.</div>
+        </li>
+        <li>
+          <div class="tip-icon">🎉</div>
+          <div><strong>Celebrate every milestone, no matter how small.</strong> Hitting your first $100 buffer, plugging your first leak, or getting your Breathing Room out of the deficit zone — these are real victories. Acknowledge them. Progress deserves recognition.</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ── SUPPORT SECTION ── -->
+    <div class="support-block" id="support">
+      <span class="support-icon">💛</span>
+      <h2>Enjoying the Workbook?</h2>
+      <p>
+        Tools like this take real time, care, and energy to build — designed specifically to be simple, practical, and actually usable for real people navigating real financial stress. If this workbook has helped you see your finances more clearly, your support means everything and directly fuels the creation of more resources like this one.
+      </p>
+      <a class="support-btn" href="https://selar.com/showlove/jemo" target="_blank" rel="noopener noreferrer">
+        ❤️ Show Love &amp; Support Simple Finance Tools
+      </a>
+    </div>
+
+    <!-- ── CLOSING ── -->
+    <div class="closing">
+      <p>
+        You now have everything you need to start escaping the paycheck-to-paycheck cycle. You don't need a higher income, a perfect budget, or years of financial knowledge. You need this plan, consistent action, and the belief that a different financial reality is genuinely possible for you.
+      </p>
+      <p>
+        It is. You've already taken the first step by opening this guide. <strong>Now open the workbook, and take the next one.</strong>
+      </p>
+      <div class="sign-off">Here's to your financial freedom. 🌱</div>
+    </div>
+
+  </div><!-- /body -->
+</div><!-- /card -->
+
+</body>
+</html>
